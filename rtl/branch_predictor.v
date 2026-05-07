@@ -3,22 +3,26 @@ module branch_predictor(
     input reset,
     input [31:0] pc,
     output reg predict_taken,
+    output reg [31:0] predicted_target,
+
     input update,
     input actual_taken,
-    input [31:0] update_pc
+    input [31:0] actual_target
 );
 
-reg state;
+reg prediction_bit;
 
-always @(posedge clk) begin
-    if (reset)
-        state <= 0;
-    else if (update)
-        state <= actual_taken;
+always @(posedge clk or posedge reset) begin
+    if (reset) begin
+        prediction_bit <= 0;
+    end else if (update) begin
+        prediction_bit <= actual_taken;
+    end
 end
 
 always @(*) begin
-    predict_taken = state;
+    predict_taken = prediction_bit;
+    predicted_target = actual_target;
 end
 
 endmodule

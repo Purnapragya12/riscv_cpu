@@ -7,7 +7,12 @@ module top_module(
 reg [31:0] pc;
 wire [31:0] pc_next;
 
-assign pc_next = (mispredict) ? ex_mem_branch_target : pc + 4;
+wire predict_taken;
+wire [31:0] predicted_target;
+
+assign pc_next = (mispredict) ? ex_mem_branch_target :
+                 (predict_taken) ? predicted_target :
+                 pc + 4;
 
 always @(posedge clk or posedge reset) begin
     if (reset)
@@ -23,6 +28,19 @@ wire [31:0] instruction;
 instruction_memory imem(
     .addr(pc),
     .instruction(instruction)
+);
+
+
+// ================= BRANCH PREDICTOR =================
+branch_predictor bp(
+    .clk(clk),
+    .reset(reset),
+    .pc(pc),
+    .predict_taken(predict_taken),
+    .predicted_target(predicted_target),
+    .update(ex_mem_branch),
+    .actual_taken(ex_mem_branch_taken),
+    .actual_target(ex_mem_branch_target)
 );
 
 
@@ -175,18 +193,19 @@ alu alu_inst(
 );
 
 
-// ================= BRANCH =================
+// ================= BRANCH EXECUTION =================
 wire [31:0] branch_target;
 assign branch_target = id_ex_pc + id_ex_imm;
 
 wire branch_taken_actual = id_ex_branch & zero;
-wire mispredict = branch_taken_actual;
+wire mispredict = (predict_taken != branch_taken_actual);
 
 
 // ================= EX/MEM =================
 reg [31:0] ex_mem_alu_result, ex_mem_write_data, ex_mem_branch_target;
 reg [4:0] ex_mem_rd;
 reg ex_mem_mem_read, ex_mem_mem_write, ex_mem_reg_write;
+reg ex_mem_branch, ex_mem_branch_taken;
 
 always @(posedge clk or posedge reset) begin
     if (reset) begin
@@ -197,6 +216,8 @@ always @(posedge clk or posedge reset) begin
         ex_mem_mem_read <= 0;
         ex_mem_mem_write <= 0;
         ex_mem_reg_write <= 0;
+        ex_mem_branch <= 0;
+        ex_mem_branch_taken <= 0;
     end else begin
         ex_mem_alu_result <= alu_result;
         ex_mem_write_data <= forwarded_b;
@@ -205,6 +226,8 @@ always @(posedge clk or posedge reset) begin
         ex_mem_mem_read <= id_ex_mem_read;
         ex_mem_mem_write <= id_ex_mem_write;
         ex_mem_reg_write <= id_ex_reg_write;
+        ex_mem_branch <= id_ex_branch;
+        ex_mem_branch_taken <= branch_taken_actual;
     end
 end
 
