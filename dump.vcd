@@ -1,5 +1,5 @@
 $date
-	Wed May 06 14:55:17 2026
+	Thu May 07 16:25:58 2026
 $end
 $version
 	Icarus Verilog
@@ -11,138 +11,120 @@ $scope module tb_top $end
 $var reg 1 ! clk $end
 $var reg 1 " reset $end
 $scope module uut $end
+$var wire 1 # branch_taken_actual $end
 $var wire 1 ! clk $end
-$var wire 32 # instruction_d [31:0] $end
+$var wire 1 $ mispredict $end
 $var wire 1 " reset $end
-$var wire 1 $ zero $end
 $var wire 32 % write_back [31:0] $end
-$var wire 1 & stall $end
-$var wire 5 ' rs2 [4:0] $end
-$var wire 5 ( rs1 [4:0] $end
-$var wire 1 ) reg_write $end
-$var wire 32 * read_data2 [31:0] $end
-$var wire 32 + read_data1 [31:0] $end
-$var wire 5 , rd [4:0] $end
-$var wire 32 - pc_next [31:0] $end
-$var wire 32 . pc_current [31:0] $end
-$var wire 7 / opcode [6:0] $end
-$var wire 1 0 mem_write $end
-$var wire 32 1 mem_read_data [31:0] $end
-$var wire 1 2 mem_read $end
-$var wire 32 3 instruction [31:0] $end
-$var wire 32 4 imm_out [31:0] $end
-$var wire 5 5 if_id_rs2 [4:0] $end
-$var wire 5 6 if_id_rs1 [4:0] $end
-$var wire 7 7 funct7 [6:0] $end
-$var wire 3 8 funct3 [2:0] $end
-$var wire 32 9 forwarded_b [31:0] $end
-$var wire 2 : forward_b [1:0] $end
-$var wire 2 ; forward_a [1:0] $end
-$var wire 32 < alu_src_b [31:0] $end
-$var wire 32 = alu_src_a [31:0] $end
-$var wire 1 > alu_src $end
-$var wire 32 ? alu_result [31:0] $end
-$var wire 2 @ alu_op [1:0] $end
-$var wire 4 A alu_control_signal [3:0] $end
-$var reg 32 B ex_mem_alu_result [31:0] $end
-$var reg 1 C ex_mem_mem_read $end
-$var reg 1 D ex_mem_mem_write $end
-$var reg 5 E ex_mem_rd [4:0] $end
-$var reg 1 F ex_mem_reg_write $end
-$var reg 32 G ex_mem_write_data [31:0] $end
-$var reg 2 H id_ex_alu_op [1:0] $end
-$var reg 1 I id_ex_alu_src $end
-$var reg 3 J id_ex_funct3 [2:0] $end
-$var reg 7 K id_ex_funct7 [6:0] $end
-$var reg 32 L id_ex_imm [31:0] $end
-$var reg 1 M id_ex_mem_read $end
-$var reg 1 N id_ex_mem_write $end
-$var reg 5 O id_ex_rd [4:0] $end
-$var reg 32 P id_ex_read_data1 [31:0] $end
-$var reg 32 Q id_ex_read_data2 [31:0] $end
-$var reg 1 R id_ex_reg_write $end
-$var reg 5 S id_ex_rs1 [4:0] $end
-$var reg 5 T id_ex_rs2 [4:0] $end
-$var reg 32 U if_id_instruction [31:0] $end
-$var reg 32 V if_id_pc [31:0] $end
-$var reg 32 W mem_wb_alu_result [31:0] $end
-$var reg 1 X mem_wb_mem_read $end
-$var reg 5 Y mem_wb_rd [4:0] $end
-$var reg 32 Z mem_wb_read_data [31:0] $end
-$var reg 1 [ mem_wb_reg_write $end
-$scope module alu_ctrl $end
-$var wire 2 \ alu_op [1:0] $end
-$var wire 3 ] funct3 [2:0] $end
-$var wire 7 ^ funct7 [6:0] $end
-$var reg 4 _ alu_control [3:0] $end
-$upscope $end
+$var wire 1 & zero $end
+$var wire 1 ' stall $end
+$var wire 1 ( reg_write $end
+$var wire 32 ) read_data2 [31:0] $end
+$var wire 32 * read_data1 [31:0] $end
+$var wire 32 + pc_next [31:0] $end
+$var wire 1 , mem_write $end
+$var wire 32 - mem_read_data [31:0] $end
+$var wire 1 . mem_read $end
+$var wire 32 / instruction [31:0] $end
+$var wire 32 0 imm_out [31:0] $end
+$var wire 5 1 if_id_rs2 [4:0] $end
+$var wire 5 2 if_id_rs1 [4:0] $end
+$var wire 32 3 forwarded_b [31:0] $end
+$var wire 2 4 forward_b [1:0] $end
+$var wire 2 5 forward_a [1:0] $end
+$var wire 32 6 branch_target [31:0] $end
+$var wire 1 7 branch $end
+$var wire 1 8 alu_src $end
+$var wire 32 9 alu_result [31:0] $end
+$var wire 2 : alu_op [1:0] $end
+$var wire 32 ; alu_b [31:0] $end
+$var wire 32 < alu_a [31:0] $end
+$var reg 32 = ex_mem_alu_result [31:0] $end
+$var reg 32 > ex_mem_branch_target [31:0] $end
+$var reg 1 ? ex_mem_mem_read $end
+$var reg 1 @ ex_mem_mem_write $end
+$var reg 5 A ex_mem_rd [4:0] $end
+$var reg 1 B ex_mem_reg_write $end
+$var reg 32 C ex_mem_write_data [31:0] $end
+$var reg 2 D id_ex_alu_op [1:0] $end
+$var reg 1 E id_ex_alu_src $end
+$var reg 1 F id_ex_branch $end
+$var reg 32 G id_ex_imm [31:0] $end
+$var reg 1 H id_ex_mem_read $end
+$var reg 1 I id_ex_mem_write $end
+$var reg 32 J id_ex_pc [31:0] $end
+$var reg 5 K id_ex_rd [4:0] $end
+$var reg 32 L id_ex_read_data1 [31:0] $end
+$var reg 32 M id_ex_read_data2 [31:0] $end
+$var reg 1 N id_ex_reg_write $end
+$var reg 5 O id_ex_rs1 [4:0] $end
+$var reg 5 P id_ex_rs2 [4:0] $end
+$var reg 32 Q if_id_instruction [31:0] $end
+$var reg 32 R if_id_pc [31:0] $end
+$var reg 32 S mem_wb_data [31:0] $end
+$var reg 5 T mem_wb_rd [4:0] $end
+$var reg 1 U mem_wb_reg_write $end
+$var reg 32 V pc [31:0] $end
 $scope module alu_inst $end
-$var wire 32 ` a [31:0] $end
-$var wire 4 a alu_control [3:0] $end
-$var wire 32 b b [31:0] $end
-$var wire 1 $ zero $end
-$var reg 32 c result [31:0] $end
+$var wire 32 W a [31:0] $end
+$var wire 4 X alu_control [3:0] $end
+$var wire 32 Y b [31:0] $end
+$var wire 1 & zero $end
+$var reg 32 Z result [31:0] $end
 $upscope $end
 $scope module ctrl $end
-$var wire 7 d opcode [6:0] $end
-$var reg 2 e alu_op [1:0] $end
-$var reg 1 > alu_src $end
-$var reg 1 f branch $end
-$var reg 1 2 mem_read $end
-$var reg 1 0 mem_write $end
-$var reg 1 ) reg_write $end
+$var wire 7 [ opcode [6:0] $end
+$var reg 2 \ alu_op [1:0] $end
+$var reg 1 8 alu_src $end
+$var reg 1 7 branch $end
+$var reg 1 . mem_read $end
+$var reg 1 , mem_write $end
+$var reg 1 ( reg_write $end
 $upscope $end
 $scope module dmem $end
-$var wire 32 g addr [31:0] $end
+$var wire 32 ] addr [31:0] $end
 $var wire 1 ! clk $end
-$var wire 1 C mem_read $end
-$var wire 1 D mem_write $end
-$var wire 32 h write_data [31:0] $end
-$var reg 32 i read_data [31:0] $end
-$var integer 32 j i [31:0] $end
+$var wire 1 ? mem_read $end
+$var wire 1 @ mem_write $end
+$var wire 32 ^ write_data [31:0] $end
+$var reg 32 _ read_data [31:0] $end
+$var integer 32 ` i [31:0] $end
 $upscope $end
 $scope module fwd $end
-$var wire 5 k ex_mem_rd [4:0] $end
-$var wire 1 F ex_mem_reg_write $end
-$var wire 5 l id_ex_rs1 [4:0] $end
-$var wire 5 m id_ex_rs2 [4:0] $end
-$var wire 5 n mem_wb_rd [4:0] $end
-$var wire 1 [ mem_wb_reg_write $end
-$var reg 2 o forward_a [1:0] $end
-$var reg 2 p forward_b [1:0] $end
+$var wire 5 a ex_mem_rd [4:0] $end
+$var wire 1 B ex_mem_reg_write $end
+$var wire 5 b id_ex_rs1 [4:0] $end
+$var wire 5 c id_ex_rs2 [4:0] $end
+$var wire 5 d mem_wb_rd [4:0] $end
+$var wire 1 U mem_wb_reg_write $end
+$var reg 2 e forward_a [1:0] $end
+$var reg 2 f forward_b [1:0] $end
 $upscope $end
 $scope module imem $end
-$var wire 32 q instruction [31:0] $end
-$var wire 32 r addr [31:0] $end
-$var integer 32 s i [31:0] $end
+$var wire 32 g addr [31:0] $end
+$var wire 32 h instruction [31:0] $end
 $upscope $end
-$scope module imm_gen $end
-$var wire 32 t instruction [31:0] $end
-$var reg 32 u imm_out [31:0] $end
-$upscope $end
-$scope module pc_inst $end
-$var wire 1 ! clk $end
-$var wire 32 v next_pc [31:0] $end
-$var wire 1 " reset $end
-$var reg 32 w pc_out [31:0] $end
+$scope module imm $end
+$var wire 32 i instruction [31:0] $end
+$var reg 32 j imm_out [31:0] $end
 $upscope $end
 $scope module rf $end
 $var wire 1 ! clk $end
-$var wire 5 x rd [4:0] $end
-$var wire 1 [ reg_write $end
-$var wire 5 y rs1 [4:0] $end
-$var wire 5 z rs2 [4:0] $end
-$var wire 32 { write_data [31:0] $end
-$var wire 32 | read_data2 [31:0] $end
-$var wire 32 } read_data1 [31:0] $end
-$var integer 32 ~ i [31:0] $end
+$var wire 5 k rd [4:0] $end
+$var wire 32 l read_data1 [31:0] $end
+$var wire 32 m read_data2 [31:0] $end
+$var wire 1 U reg_write $end
+$var wire 5 n rs1 [4:0] $end
+$var wire 5 o rs2 [4:0] $end
+$var wire 32 p write_data [31:0] $end
+$var integer 32 q i [31:0] $end
 $upscope $end
 $scope module stall_u $end
-$var wire 1 M id_ex_mem_read $end
-$var wire 5 !" id_ex_rd [4:0] $end
-$var wire 5 "" if_id_rs1 [4:0] $end
-$var wire 5 #" if_id_rs2 [4:0] $end
-$var reg 1 & stall $end
+$var wire 1 H id_ex_mem_read $end
+$var wire 5 r id_ex_rd [4:0] $end
+$var wire 5 s if_id_rs1 [4:0] $end
+$var wire 5 t if_id_rs2 [4:0] $end
+$var reg 1 ' stall $end
 $upscope $end
 $upscope $end
 $upscope $end
@@ -152,520 +134,346 @@ $dumpall
 $end
 #0
 $dumpvars
-bx #"
-bx ""
-bx !"
-b100000 ~
-bx }
-bx |
-bx {
-bx z
-bx y
-bx x
-b0 w
-b0x00 v
-bx u
-bx t
-b100000000 s
+b0 t
+b0 s
 b0 r
-b10100000000000010010011 q
-bx p
-bx o
-bx n
-bx m
-bx l
-bx k
-b100000000 j
+b100000 q
+b0 p
+b0 o
+b0 n
+b0 m
+b0 l
+b0 k
+b0 j
 b0 i
-bx h
-bx g
-xf
-bx e
-bx d
-bx c
-bx b
-bx a
-bx `
-bx _
-bx ^
-bx ]
-bx \
-x[
-bx Z
-bx Y
-xX
-bx W
-bx V
-bx U
-bx T
-bx S
-xR
-bx Q
-bx P
-bx O
-xN
-xM
-bx L
-bx K
-bx J
-xI
-bx H
-bx G
-xF
-bx E
-xD
-xC
-bx B
-bx A
-bx @
-bx ?
-x>
-bx =
-bx <
-bx ;
-bx :
-bx 9
-bx 8
-bx 7
-bx 6
-bx 5
-bx 4
-b10100000000000010010011 3
-x2
+b10100000000000010010011 h
+b0 g
+b0 f
+b0 e
+b0 d
+b0 c
+b0 b
+b0 a
+b100000000 `
+b0 _
+b0 ^
+b0 ]
+b0 \
+b0 [
+b0 Z
+b0 Y
+b10 X
+b0 W
+b0 V
+0U
+b0 T
+b0 S
+b0 R
+b0 Q
+b0 P
+b0 O
+0N
+b0 M
+b0 L
+b0 K
+b0 J
+0I
+0H
+b0 G
+0F
+0E
+b0 D
+b0 C
+0B
+b0 A
+0@
+0?
+b0 >
+b0 =
+b0 <
+b0 ;
+b0 :
+b0 9
+08
+07
+b0 6
+b0 5
+b0 4
+b0 3
+b0 2
 b0 1
-x0
-bx /
-b0 .
-b0x00 -
-bx ,
-bx +
-bx *
-x)
-bx (
-bx '
-x&
-bx %
-x$
-bx #
+b0 0
+b10100000000000010010011 /
+0.
+b0 -
+0,
+b100 +
+b0 *
+b0 )
+0(
+0'
+1&
+b0 %
+0$
+0#
 1"
 0!
 $end
 #5000
-1$
-b0 ?
-b0 c
-b0 <
-b0 b
-b0 @
-b0 e
-0f
-1>
-00
-02
-1)
-b0 +
-b0 }
-b0 *
-b0 |
-b100 -
-b100 v
-b0 9
-b0 =
-b0 `
-b0 6
-b0 ""
-b0 5
-b0 #"
-b10011 /
-b10011 d
-b0 ,
-b0 8
-b0 (
-b0 y
-b0 '
-b0 z
-b0 7
-b0 4
-b0 u
-b0 A
-b0 _
-b0 a
-0&
-b0 :
-b0 p
-b0 ;
-b0 o
-b0 %
-b0 {
-b0 V
-b10011 #
-b10011 t
-b10011 U
-b0 H
-b0 \
-0I
-0N
-0M
-0R
-b0 K
-b0 ^
-b0 J
-b0 ]
-b0 T
-b0 m
-b0 S
-b0 l
-b0 O
-b0 !"
-b0 L
-b0 Q
-b0 P
-0D
-0C
-0F
-b0 E
-b0 k
-b0 G
-b0 h
-b0 B
-b0 g
-0X
-0[
-b0 Y
-b0 n
-b0 x
-b0 W
-b0 Z
 1!
 #10000
 0!
 0"
 #15000
-b101 5
-b101 #"
-b1 ,
-b101 '
-b101 z
-b101 4
-b101 u
-b10100000000000100010011 3
-b10100000000000100010011 q
-b1000 -
-b1000 v
-1I
-1R
-b10100000000000010010011 #
-b10100000000000010010011 t
-b10100000000000010010011 U
-b100 .
-b100 r
-b100 w
+b10 :
+b10 \
+18
+1(
+b1000 +
+b101000000000000100010011 /
+b101000000000000100010011 h
+b101 1
+b101 o
+b101 t
+b10011 [
+b101 0
+b101 j
+b100 V
+b100 g
+b10100000000000010010011 Q
+b10100000000000010010011 i
 1!
 #20000
 0!
 #25000
-0$
-b101 ?
+b101 ;
+b101 Y
+b1010 1
+b1010 o
+b1010 t
+b1010 0
+b1010 j
+b1100 +
+b1000001000000110110011 /
+b1000001000000110110011 h
+b10 D
+1E
+1N
+b1 K
+b1 r
+b101 P
 b101 c
-b10 ,
-b101 <
-b101 b
-b1000001000011001100011 3
-b1000001000011001100011 q
-b1100 -
-b1100 v
-b100 V
-b10100000000000100010011 #
-b10100000000000100010011 t
-b10100000000000100010011 U
-b101 T
-b101 m
-b1 O
-b1 !"
-b101 L
-1F
-b1000 .
-b1000 r
-b1000 w
+b101 6
+b101 G
+b101000000000000100010011 Q
+b101000000000000100010011 i
+b100 R
+b1000 V
+b1000 g
 1!
 #30000
 0!
 #35000
-b1 @
-b1 e
-1f
-0>
-0)
-b1 6
-b1 ""
-b10 5
-b10 #"
-b1100011 /
-b1100011 d
-b1100 ,
-b1 (
-b1 y
-b10 '
-b10 z
-b1100 4
-b1100 u
-b100000000000110010011 3
-b100000000000110010011 q
-b10000 -
-b10000 v
-1[
-b1 E
-b1 k
-b101 B
-b101 g
-b10 O
-b10 !"
-b1000 V
-b1000001000011001100011 #
-b1000001000011001100011 t
-b1000001000011001100011 U
-b1100 .
-b1100 r
-b1100 w
+b10 :
+b10 \
+08
+1(
+b10000 +
+b1100000010000000100011 /
+b1100000010000000100011 h
+b1 2
+b1 n
+b1 s
+b10 1
+b10 o
+b10 t
+b110011 [
+b0 0
+b0 j
+b1010 ;
+b1010 Y
+b1100 V
+b1100 g
+b1000001000000110110011 Q
+b1000001000000110110011 i
+b1000 R
+b10 K
+b10 r
+b1010 P
+b1010 c
+b1010 G
+b1110 6
+b100 J
+1B
+b1 A
+b1 a
+b101 >
 1!
 #40000
 0!
 #45000
-b101 =
-b101 `
-1>
-1)
-b0 @
-b0 e
-0f
-1$
-b0 ?
-b0 c
-b101 9
-b0 6
-b0 ""
+18
+1,
+b0 :
+b0 \
+0(
+b10 4
+b10 f
 b1 5
-b1 #"
-b10011 /
-b10011 d
-b11 ,
-b0 (
-b0 y
-b1 '
-b1 z
-b1 4
-b1 u
-b1 A
-b1 _
-b1 a
-b101 <
-b101 b
-b1 ;
-b1 o
-b10 :
-b10 p
-b101 %
-b101 {
-b1000000000000110010011 3
-b1000000000000110010011 q
-b10100 -
-b10100 v
-b1100 V
-b100000000000110010011 #
-b100000000000110010011 t
-b100000000000110010011 U
-b1 H
-b1 \
-0I
-0R
-b10 T
-b10 m
-b1 S
-b1 l
-b1100 O
-b1100 !"
-b1100 L
-b10 E
-b10 k
-b1 Y
-b1 n
-b1 x
-b101 W
-b10000 .
-b10000 r
-b10000 w
+b1 e
+b0 ;
+b0 Y
+b0 2
+b0 n
+b0 s
+b11 1
+b11 o
+b11 t
+b100011 [
+b10100 +
+b10001000000011 /
+b10001000000011 h
+1U
+b1 T
+b1 d
+b1 k
+b10 A
+b10 a
+b1110 >
+0E
+b11 K
+b11 r
+b10 P
+b10 c
+b1 O
+b1 b
+b0 G
+b1000 6
+b1000 J
+b1100000010000000100011 Q
+b1100000010000000100011 i
+b1100 R
+b10000 V
+b10000 g
 1!
 #50000
 0!
 #55000
-b0 =
-b0 `
-0$
-b1 ?
-b1 c
-b0 9
-b0 A
-b0 _
-b0 a
-b1 <
-b1 b
-b0 :
-b0 p
-b0 ;
+1.
+1(
+18
+0,
+b11000 +
+b10000011000010001100011 /
+b10000011000010001100011 h
+b0 1
 b0 o
-b10 5
-b10 #"
-b10 '
-b10 z
+b0 t
+b11 [
 b10 4
-b10 u
-b0 *
-b0 |
-b10011 3
-b10011 q
-b11000 -
-b11000 v
-b10 Y
-b10 n
-b10 x
-0F
-b1100 E
-b1100 k
-b101 G
-b101 h
-b0 B
-b0 g
-b0 H
-b0 \
+b10 f
+b0 5
+b0 e
+b10100 V
+b10100 g
+b10001000000011 Q
+b10001000000011 i
+b10000 R
+b0 D
+1E
+0N
 1I
-1R
-b1 T
-b1 m
-b0 S
-b0 l
-b11 O
-b11 !"
-b1 L
-b10000 V
-b1000000000000110010011 #
-b1000000000000110010011 t
-b1000000000000110010011 U
-b10100 .
-b10100 r
-b10100 w
+b0 K
+b0 r
+b11 P
+b11 c
+b0 O
+b0 b
+b1100 6
+b1100 J
+b11 A
+b11 a
+b1000 >
+b10 T
+b10 d
+b10 k
 1!
 #60000
 0!
 #65000
-b10 ?
-b10 c
-b0 5
-b0 #"
-b0 ,
-b0 '
-b0 z
+b1 :
+b1 \
+17
+08
+0.
+0(
+1'
 b0 4
-b0 u
-b10 <
-b10 b
-b0 %
-b0 {
-b11100 -
-b11100 v
-b10100 V
-b10011 #
-b10011 t
-b10011 U
-b10 T
-b10 m
-b10 L
-1F
-b11 E
+b0 f
+b11 2
+b11 n
+b11 s
+b100 1
+b100 o
+b100 t
+b1100011 [
+b1000 0
+b1000 j
+b11100 +
+b100000000001010010011 /
+b100000000001010010011 h
+b11 T
+b11 d
 b11 k
-b0 G
-b0 h
-b1 B
-b1 g
-0[
-b1100 Y
-b1100 n
-b1100 x
-b0 W
-b11000 .
-b11000 r
-b11000 w
+0B
+1@
+b0 A
+b0 a
+b1100 >
+1N
+0I
+1H
+b100 K
+b100 r
+b0 P
+b0 c
+b10000 6
+b10000 J
+b10000011000010001100011 Q
+b10000011000010001100011 i
+b10100 R
+b11000 V
+b11000 g
 1!
 #70000
 0!
 #75000
-1$
-b0 ?
-b0 c
-b1 %
-b1 {
-b0 <
-b0 b
-b100000 -
-b100000 v
-1[
-b11 Y
-b11 n
-b11 x
-b1 W
-b10 B
-b10 g
+1B
+0@
+1?
+b100 A
+b100 a
+b10000 >
+0U
 b0 T
-b0 m
-b0 O
-b0 !"
-b0 L
-b11000 V
-b11100 .
-b11100 r
-b11100 w
+b0 d
+b0 k
 1!
 #80000
 0!
 #85000
-b10 %
-b10 {
-b100100 -
-b100100 v
-b11100 V
-b0 E
-b0 k
-b0 B
-b0 g
-b10 W
-b100000 .
-b100000 r
-b100000 w
+1U
+b100 T
+b100 d
+b100 k
 1!
 #90000
 0!
 #95000
-b0 %
-b0 {
-b101000 -
-b101000 v
-b0 Y
-b0 n
-b0 x
-b0 W
-b100000 V
-b100100 .
-b100100 r
-b100100 w
 1!
 #100000
 0!
 #105000
-b101100 -
-b101100 v
-b100100 V
-b101000 .
-b101000 r
-b101000 w
 1!
 #110000
 0!

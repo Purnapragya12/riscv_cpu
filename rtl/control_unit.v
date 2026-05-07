@@ -1,4 +1,4 @@
-module control_unit (
+module control_unit(
     input [6:0] opcode,
     output reg reg_write,
     output reg mem_read,
@@ -9,7 +9,6 @@ module control_unit (
 );
 
 always @(*) begin
-    // ✅ default safe values
     reg_write = 0;
     mem_read  = 0;
     mem_write = 0;
@@ -17,34 +16,35 @@ always @(*) begin
     branch    = 0;
     alu_op    = 2'b00;
 
-    case (opcode)
-
+    case(opcode)
         7'b0110011: begin // R-type
             reg_write = 1;
             alu_op = 2'b10;
         end
 
-        7'b0010011: begin // I-type (ADDI)
+        7'b0010011: begin // I-type
             reg_write = 1;
             alu_src = 1;
+            alu_op = 2'b10;
         end
 
-        7'b0000011: begin // LW
+        7'b0000011: begin // LOAD
             reg_write = 1;
             mem_read = 1;
             alu_src = 1;
+            alu_op = 2'b00;
         end
 
-        7'b0100011: begin // SW
+        7'b0100011: begin // STORE
             mem_write = 1;
             alu_src = 1;
+            alu_op = 2'b00;
         end
 
-        7'b1100011: begin // BEQ
+        7'b1100011: begin // BRANCH
             branch = 1;
             alu_op = 2'b01;
         end
-
     endcase
 end
 
