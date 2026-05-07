@@ -7,25 +7,32 @@ module data_memory(
     output reg [31:0] read_data
 );
 
-reg [31:0] memory [0:255];
+    reg [31:0] memory [0:255];
 
-integer i;
+    integer i;
 
-initial begin
-    for (i = 0; i < 256; i = i + 1)
-        memory[i] = 0;
-end
+    // 🔥 Initialize memory → no X
+    initial begin
+        for (i = 0; i < 256; i = i + 1)
+            memory[i] = 32'b0;
 
-always @(posedge clk) begin
-    if (mem_write)
-        memory[addr[9:2]] <= write_data;
-end
+        // Optional test values
+        memory[0] = 32'd5;
+        memory[1] = 32'd10;
+        memory[2] = 32'd15;
+        memory[3] = 32'd20;
+    end
 
-always @(*) begin
-    if (mem_read)
-        read_data = memory[addr[9:2]];
-    else
-        read_data = 0;
-end
+    always @(posedge clk) begin
+        // WRITE
+        if (mem_write)
+            memory[addr[9:2]] <= write_data;
+
+        // READ
+        if (mem_read)
+            read_data <= memory[addr[9:2]];
+        else
+            read_data <= 32'b0;   // 🔥 CRITICAL → prevents X propagation
+    end
 
 endmodule
